@@ -19,12 +19,12 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
@@ -38,8 +38,14 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Deploy to GitHub Pages
-        run: npm run deploy
+      - name: Build
+        run: npm run build
         env:
           CI: true
+
+      # gh-pages pushes from its own clone, which does not inherit the checkout
+      # credentials, so the workflow token is passed in the remote URL.
+      - name: Deploy to GitHub Pages
+        run: npx gh-pages -d build --cname www.escode.sk --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+        env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
