@@ -69,7 +69,7 @@ This command will:
 1. Create a production build (`npm run build`)
 2. Deploy to GitHub Pages with custom CNAME configuration for www.escode.sk
 
-**Note**: Deployment is automated via CI/CD when changes are merged to the master branch.
+**Note**: Deployment is automated via GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`; it can also be started manually from the Actions tab.
 ## Design system & motion ("Keycap")
 
 The site is a single-page React app built around the Escode name: **Esc** as a keyboard key.
@@ -86,4 +86,3 @@ The site is a single-page React app built around the Escode name: **Esc** as a k
 
 No new runtime dependencies were added (`@react-spring/web` and `classnames` were removed).
 
-> Note: `.github/workflows/deploy.yml` triggers on pushes to `master`, but the default branch is `main`, so deployments currently need `npm run deploy`.
