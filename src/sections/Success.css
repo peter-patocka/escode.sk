@@ -1,0 +1,241 @@
+.success {
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.success::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(7, 12, 26, 0.12) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 55%);
+  mask-image: linear-gradient(180deg, #000, transparent 55%);
+  pointer-events: none;
+}
+
+.sx-eq-wrap {
+  position: relative;
+  padding-block: 1rem 2rem;
+}
+
+.sx-eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.4vw, 1.1rem);
+}
+
+.sx-piece {
+  --kc-h: 9px;
+  --kc-r: 18px;
+  min-height: clamp(3.6rem, 7vw, 6rem);
+  padding: 0 clamp(1rem, 2.4vw, 2rem);
+  font-size: clamp(1.25rem, 3.3vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  cursor: default;
+  opacity: var(--k);
+  translate: 0 calc((1 - var(--k)) * -70px);
+  rotate: calc((1 - var(--k)) * -6deg);
+  transition:
+    transform var(--t-press) ease-out,
+    box-shadow var(--t-press) ease-out;
+}
+
+.sx-op {
+  --kc-top: var(--paper);
+  min-width: clamp(3.6rem, 7vw, 6rem);
+  padding: 0;
+  font-family: var(--font-mono);
+  color: var(--accent-deep);
+}
+
+.sx-result {
+  --kc-h: 12px;
+  min-height: clamp(4.4rem, 9vw, 7.6rem);
+  font-size: clamp(2rem, 6vw, 5.4rem);
+  letter-spacing: -0.04em;
+  padding: 0 clamp(1.2rem, 3vw, 2.6rem);
+  transition:
+    transform 0.25s var(--ease-spring),
+    box-shadow 0.25s var(--ease-spring);
+}
+
+.sx-result.is-down {
+  animation: sx-glow 2.8s var(--ease-in-out) 0.3s infinite;
+}
+
+@keyframes sx-glow {
+  50% {
+    filter: drop-shadow(0 0 22px rgba(10, 141, 255, 0.55));
+  }
+}
+
+.sx-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.sx-text {
+  margin-top: 1.2rem;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+.sx-personas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 2rem;
+}
+
+.sx-persona {
+  --kc-h: 5px;
+  min-height: 2.9rem;
+  padding: 0 1rem;
+  font-weight: 620;
+  font-size: 0.95rem;
+}
+
+.sx-note {
+  margin-top: 1.2rem;
+  min-height: 1.6em;
+  color: var(--muted);
+}
+
+.sx-demo {
+  position: relative;
+}
+
+.sx-app {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 40px 40px rgba(7, 12, 26, 0.22));
+}
+
+.sx-win {
+  fill: #fbfcfe;
+  stroke: rgba(7, 12, 26, 0.12);
+}
+
+.sx-bar {
+  fill: var(--paper-2);
+}
+
+.sx-dot {
+  fill: var(--paper-3);
+}
+
+.sx-dot.o {
+  fill: var(--accent);
+}
+
+.sx-el {
+  fill: #d3dbe7;
+}
+
+.sx-el.soft {
+  fill: #e6ebf3;
+}
+
+.sx-input {
+  fill: #fff;
+  stroke: #d3dbe7;
+  stroke-width: 1.5;
+}
+
+.sx-btn {
+  fill: var(--ink);
+}
+
+.sx-route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  opacity: 0.7;
+  animation: sx-route var(--dur) linear infinite;
+}
+
+.sx-route.is-static {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+@keyframes sx-route {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  92%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sx-hit {
+  fill: rgba(10, 141, 255, 0.18);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sx-hit var(--dur) var(--ease-out) var(--t) infinite;
+}
+
+/* a hit flashes when the cursor reaches it: the delay is the arrival time, the
+   cycle length equals the route duration, so they stay in sync. */
+@keyframes sx-hit {
+  0% {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  10% {
+    opacity: 0.9;
+    transform: scale(1.5);
+  }
+  30%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+.sx-cursor path {
+  fill: var(--ink);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.sx-demo-cap {
+  margin-top: 0.8rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .sx-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sx-piece {
+    --kc-h: 6px;
+    --kc-r: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-piece {
+    opacity: 1;
+    translate: none;
+    rotate: none;
+  }
+}

@@ -1,0 +1,243 @@
+.quotes {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(5rem, 10vw, 8.5rem) clamp(7rem, 12vw, 10rem);
+  isolation: isolate;
+}
+
+.quotes::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(700px circle at 85% 0%, rgba(10, 141, 255, 0.18), transparent 60%),
+    radial-gradient(500px circle at 0% 100%, rgba(10, 141, 255, 0.08), transparent 60%);
+}
+
+.quotes__inner {
+  position: relative;
+}
+
+.quotes__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.quotes__count {
+  font-size: 0.9rem;
+  color: var(--muted-ink);
+}
+
+.quotes__figure {
+  position: relative;
+  min-height: clamp(15rem, 30vw, 21rem);
+  padding-left: clamp(0rem, 6vw, 6rem);
+}
+
+.quotes__mark {
+  position: absolute;
+  left: -0.3rem;
+  top: -2.2rem;
+  font-size: clamp(6rem, 12vw, 11rem);
+  line-height: 1;
+  font-weight: 800;
+  color: var(--accent);
+  opacity: 0.95;
+  animation: float-y 6s var(--ease-in-out) infinite;
+}
+
+.quotes__text {
+  max-width: 24ch;
+  font-size: clamp(1.9rem, 4.4vw, 3.9rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 72;
+}
+
+.quotes__w {
+  display: inline-block;
+  white-space: pre;
+  animation: q-word 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--n) * 38ms);
+}
+
+@keyframes q-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(6px);
+  }
+}
+
+.quotes__cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  margin-top: 2rem;
+  animation: q-word 0.8s var(--ease-out) 0.35s both;
+}
+
+.quotes__author {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.quotes__theme {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.8rem;
+  border-radius: 8px;
+  background: var(--ink-3);
+  box-shadow: 0 3px 0 #000;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.quotes__controls {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.quotes__bars {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  max-width: 420px;
+}
+
+.quotes__bar {
+  position: relative;
+  flex: 1;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.quotes__bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+  background: rgba(238, 242, 247, 0.16);
+}
+
+.quotes__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.quotes__bar.is-done .quotes__fill {
+  transform: scaleX(1);
+  opacity: 0.45;
+}
+
+.quotes__bar.is-active .quotes__fill {
+  animation-name: q-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes q-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.quotes__keys {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.quotes__key {
+  width: 3.4rem;
+  height: 3.2rem;
+  font-size: 1.25rem;
+  font-family: var(--font-mono);
+}
+
+/* marquee of themes along the bottom */
+.quotes__marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.6rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.quotes__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.quotes__track > span {
+  display: flex;
+}
+
+.quotes__theme-word {
+  padding-right: 2.5rem;
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: rgba(238, 242, 247, 0.16);
+}
+
+.quotes__theme-word i {
+  font-style: normal;
+  color: rgba(10, 141, 255, 0.5);
+  padding-left: 2rem;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .quotes__controls {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 1.4rem;
+  }
+
+  .quotes__bars {
+    max-width: none;
+  }
+
+  .quotes__mark {
+    position: static;
+    display: block;
+    height: 4.2rem;
+    margin-bottom: 0.4rem;
+  }
+}

@@ -3,6 +3,20 @@ import App from './App';
 
 test('renders App main component with test id', () => {
   render(<App />);
-  const mainApp = screen.getByTestId('app-main');
-  expect(mainApp).toBeDefined()
+  expect(screen.getByTestId('app-main')).toBeInTheDocument();
+});
+
+test('keeps the company contact details and services', () => {
+  render(<App />);
+  expect(screen.getAllByText('escode@escode.sk').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('+421 917 595 007').length).toBeGreaterThan(0);
+  expect(screen.getByRole('tab', { name: /Testing activities/ })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Software development, testing and consulting services/i);
+});
+
+test('contact form posts to the existing endpoint with the original fields', () => {
+  const { container } = render(<App />);
+  const form = container.querySelector('form.contact__form') as HTMLFormElement;
+  expect(form.getAttribute('action')).toBe('https://api.escode.sk/form-08df.php');
+  ['name', 'email', 'message', 'recaptchaResponse'].forEach((n) => expect(form.querySelector(`[name="${n}"]`)).not.toBeNull());
 });

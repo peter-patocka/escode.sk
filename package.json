@@ -8,11 +8,10 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build --cname www.escode.sk"
+    "deploy": "gh-pages -d build --cname www.escode.sk",
+    "postbuild": "node -e \"require('fs').copyFileSync('build/index.html','build/404.html')\""
   },
   "dependencies": {
-    "@react-spring/web": "^9.7.5",
-    "classnames": "^2.5.1",
     "cra-template-pwa-typescript": "2.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
