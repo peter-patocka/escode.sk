@@ -1,15 +1,16 @@
 {
   "files": {
-    "main.css": "/static/css/main.b6f93d53.css",
-    "main.js": "/static/js/main.c31474e3.js",
-    "index.html": "/index.html",
-    "static/media/escode-logo.png": "/static/media/escode-logo.1fcee5d97d0a1a4407ef.png",
+    "main.css": "/static/css/main.964770a9.css",
+    "main.js": "/static/js/main.47bfeef3.js",
+    "static/js/353.036f5565.chunk.js": "/static/js/353.036f5565.chunk.js",
     "service-worker.js": "/service-worker.js",
-    "main.b6f93d53.css.map": "/static/css/main.b6f93d53.css.map",
-    "main.c31474e3.js.map": "/static/js/main.c31474e3.js.map"
+    "index.html": "/index.html",
+    "main.964770a9.css.map": "/static/css/main.964770a9.css.map",
+    "main.47bfeef3.js.map": "/static/js/main.47bfeef3.js.map",
+    "353.036f5565.chunk.js.map": "/static/js/353.036f5565.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.b6f93d53.css",
-    "static/js/main.c31474e3.js"
+    "static/css/main.964770a9.css",
+    "static/js/main.47bfeef3.js"
   ]
 }
