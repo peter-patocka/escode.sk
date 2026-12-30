@@ -12,7 +12,8 @@ export const company = {
   email: 'escode@escode.sk',
   phone: '+421 917 595 007',
   phoneHref: 'tel:+421917595007',
-  formEndpoint: 'https://api.escode.sk/form-08df.php',
+  // The Escode API's public endpoint for this form (escode-api, EscodeController).
+  formEndpoint: 'https://api.escode.sk/api/public/escode/contact-requests',
 };
 
 export const whyUs = {
@@ -139,7 +140,8 @@ export const contactCopy = {
   title: 'Contact form',
   text: "If you have any questions or inquiries, please, don't hesitate to contact us.",
   success: 'Thank you! Your message has been sent.',
-  error: 'Unable to send your message. Please fix errors then try again.',
+  error: 'Unable to send your message. Please try again in a moment.',
+  tooMany: 'Too many messages from this connection. Please try again in a few minutes.',
 };
 
 export const nav = [

@@ -15,11 +15,11 @@ test('keeps the company contact details and services', () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Software development, testing and consulting services/i);
 });
 
-test('contact form posts to the existing endpoint with the original fields', () => {
+test('contact form posts to the Escode API with its fields and the honeypot', () => {
   const { container } = render(<App />);
   const form = container.querySelector('form.contact__form') as HTMLFormElement;
-  expect(form.getAttribute('action')).toBe('https://api.escode.sk/form-08df.php');
-  ['name', 'email', 'message', 'recaptchaResponse'].forEach((n) => expect(form.querySelector(`[name="${n}"]`)).not.toBeNull());
+  expect(form.getAttribute('action')).toBe('https://api.escode.sk/api/public/escode/contact-requests');
+  ['name', 'email', 'message', 'website'].forEach((n) => expect(form.querySelector(`[name="${n}"]`)).not.toBeNull());
 });
 
 test('contact form does not send twice while a request is in flight', () => {

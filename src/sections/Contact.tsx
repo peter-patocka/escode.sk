@@ -1,10 +1,10 @@
-import { CSSProperties, FC, FormEvent, useRef, useState } from 'react';
+import { CSSProperties, FC, FormEvent, useEffect, useRef, useState } from 'react';
 import { company, contactCopy } from '../content';
 import { Eyebrow, SplitText } from '../components/ui';
 import { magnetic } from '../lib/motion';
 import './Contact.css';
 
-type Status = 'idle' | 'sending' | 'sent' | 'error';
+type Status = 'idle' | 'sending' | 'sent' | 'error' | 'tooMany';
 
 const Field: FC<{
   id: string;
@@ -30,6 +30,11 @@ export const Contact: FC = () => {
   const [copied, setCopied] = useState(false);
   const [mailto, setMailto] = useState(`mailto:${company.email}`);
   const formRef = useRef<HTMLFormElement>(null);
+  // When the form appeared, for the API's bot screen: nobody types a message in 3 seconds.
+  const shownAt = useRef(Date.now());
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -37,22 +42,36 @@ export const Contact: FC = () => {
     const form = e.currentTarget;
     if (!form.reportValidity()) return;
     const data = new FormData(form);
-    const body = new URLSearchParams();
-    body.set('name', String(data.get('name') || ''));
-    body.set('email', String(data.get('email') || ''));
-    body.set('message', String(data.get('message') || ''));
-    body.set('recaptchaResponse', '');
+    const field = (name: string) => String(data.get(name) || '').trim();
+    const body = {
+      name: field('name'),
+      email: field('email'),
+      message: field('message'),
+      locale: document.documentElement.lang || 'en',
+      // The honeypot: hidden from people, so anything in it was typed by a script.
+      website: String(data.get('website') || ''),
+      elapsedMs: Date.now() - shownAt.current,
+    };
     setMailto(
-      `mailto:${company.email}?subject=${encodeURIComponent(`Message from ${body.get('name')}`)}&body=${encodeURIComponent(
-        String(body.get('message'))
+      `mailto:${company.email}?subject=${encodeURIComponent(`Message from ${body.name}`)}&body=${encodeURIComponent(
+        body.message
       )}`
     );
     setStatus('sending');
     try {
-      const res = await fetch(company.formEndpoint, { method: 'POST', body });
+      const res = await fetch(company.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (res.status === 429) {
+        setStatus('tooMany');
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
       setStatus('sent');
       form.reset();
+      shownAt.current = Date.now();
     } catch {
       setStatus('error');
     }
@@ -144,7 +163,10 @@ export const Contact: FC = () => {
           <Field id="cf-name" name="name" label="Your name" autoComplete="name" />
           <Field id="cf-email" name="email" label="Email address" type="email" autoComplete="email" />
           <Field id="cf-message" name="message" label="Your message" textarea />
-          <input type="hidden" name="recaptchaResponse" value="" />
+          <div className="sr-only" aria-hidden="true">
+            <label htmlFor="cf-website">Leave this empty</label>
+            <input id="cf-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+          </div>
 
           <div className="contact__actions">
             <p className="contact__hint">
@@ -165,6 +187,11 @@ export const Contact: FC = () => {
 
           <div className="contact__status" role="status" aria-live="polite">
             {status === 'sent' && <p className="contact__ok">{contactCopy.success}</p>}
+            {status === 'tooMany' && (
+              <p className="contact__err">
+                {contactCopy.tooMany} You can also write to us directly at <a href={mailto}>{company.email}</a>.
+              </p>
+            )}
             {status === 'error' && (
               <p className="contact__err">
                 {contactCopy.error} You can also write to us directly at{' '}
