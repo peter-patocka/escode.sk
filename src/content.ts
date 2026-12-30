@@ -5,7 +5,6 @@
 
 export const company = {
   name: 'Escode s.r.o.',
-  short: 'Escode',
   tagline: 'Software Development, Testing and Consulting Services',
   street: 'Orenburská 33',
   city: 'Bratislava',

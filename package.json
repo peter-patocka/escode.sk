@@ -1,49 +1,41 @@
 {
   "name": "escode.sk",
   "version": "1.0.0",
-  "homepage": "https://www.escode.sk",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
+    "start": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build --cname www.escode.sk",
-    "postbuild": "node -e \"require('fs').copyFileSync('build/index.html','build/404.html')\""
+    "deploy": "gh-pages -d build --nojekyll --cname www.escode.sk"
   },
   "dependencies": {
-    "cra-template-pwa-typescript": "2.0.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-scripts": "^5.0.1",
-    "web-vitals": "^4.2.4"
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.1.0",
-    "@types/jest": "^29.5.14",
-    "@types/node": "^22.10.3",
-    "@types/react": "^18.3.1",
-    "@types/react-dom": "^18.3.1",
-    "gh-pages": "^6.2.0"
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "gh-pages": "^6.3.0",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.100.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  }
+  "homepage": "https://www.escode.sk"
 }

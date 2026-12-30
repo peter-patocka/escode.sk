@@ -55,7 +55,7 @@ export function useRevealObserver(): void {
 }
 
 /** True while the element intersects the viewport. */
-export function useInView<T extends Element>(ref: RefObject<T>, rootMargin = '0px'): boolean {
+export function useInView<T extends Element>(ref: RefObject<T | null>, rootMargin = '0px'): boolean {
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const el = ref.current;
@@ -70,23 +70,12 @@ export function useInView<T extends Element>(ref: RefObject<T>, rootMargin = '0p
   return inView;
 }
 
-/** True when the document is visible (tab not hidden). */
-export function usePageVisible(): boolean {
-  const [visible, setVisible] = useState(() => typeof document === 'undefined' || !document.hidden);
-  useEffect(() => {
-    const on = () => setVisible(!document.hidden);
-    document.addEventListener('visibilitychange', on);
-    return () => document.removeEventListener('visibilitychange', on);
-  }, []);
-  return visible;
-}
-
 /**
  * Scroll progress (0..1) of a tall "sticky" section: 0 when its top reaches the
  * viewport top, 1 when its bottom reaches the viewport bottom.
  * Written to the CSS custom property --p on the element and returned (throttled to rAF).
  */
-export function useStickyProgress<T extends HTMLElement>(ref: RefObject<T>): number {
+export function useStickyProgress<T extends HTMLElement>(ref: RefObject<T | null>): number {
   const [p, setP] = useState(0);
   useEffect(() => {
     const el = ref.current;
@@ -120,7 +109,7 @@ export function useStickyProgress<T extends HTMLElement>(ref: RefObject<T>): num
 }
 
 /** Progress (0..1) of an element travelling through the viewport (bottom → top). */
-export function useThroughProgress<T extends HTMLElement>(ref: RefObject<T>): number {
+export function useThroughProgress<T extends HTMLElement>(ref: RefObject<T | null>): number {
   const [p, setP] = useState(0);
   useEffect(() => {
     const el = ref.current;

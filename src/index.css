@@ -13,7 +13,6 @@
   --ink-2: #0e1830;
   --ink-3: #18243f;
   --accent: #0a8dff;        /* brand: the original Escode ring */
-  --accent-hi: #4cc2ff;
   --accent-deep: #0062c4;   /* AA on paper */
   --accent-side: #0067d6;
   --muted: #4b586e;         /* AA on paper */
@@ -22,14 +21,13 @@
   --line-ink: rgba(238, 242, 247, 0.12);
 
   /* type */
-  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* space & shape */
   --gutter: clamp(1.15rem, 4vw, 2.5rem);
   --shell: min(1240px, 100% - 2 * var(--gutter));
   --r-sm: 10px;
-  --r-md: 18px;
   --r-lg: 28px;
 
   /* motion */

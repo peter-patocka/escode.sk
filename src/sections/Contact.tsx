@@ -33,6 +33,7 @@ export const Contact: FC = () => {
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === 'sending') return;
     const form = e.currentTarget;
     if (!form.reportValidity()) return;
     const data = new FormData(form);

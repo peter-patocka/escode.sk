@@ -19,7 +19,6 @@ const Testing: FC = () => (
         <text x="298" y="13" textAnchor="end" className="art-mono art-pass">pass</text>
       </g>
     ))}
-    <rect x="62" y="226" width="236" height="0" />
     <rect x="40" y="70" width="280" height="2" className="art-scan" />
   </svg>
 );

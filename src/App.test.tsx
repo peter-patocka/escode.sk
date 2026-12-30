@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { expect, test, vi } from 'vitest';
 import App from './App';
 
 test('renders App main component with test id', () => {
@@ -19,4 +20,21 @@ test('contact form posts to the existing endpoint with the original fields', () 
   const form = container.querySelector('form.contact__form') as HTMLFormElement;
   expect(form.getAttribute('action')).toBe('https://api.escode.sk/form-08df.php');
   ['name', 'email', 'message', 'recaptchaResponse'].forEach((n) => expect(form.querySelector(`[name="${n}"]`)).not.toBeNull());
+});
+
+test('contact form does not send twice while a request is in flight', () => {
+  const fetchMock = vi.fn<typeof fetch>(() => new Promise<Response>(() => {}));
+  vi.stubGlobal('fetch', fetchMock);
+  try {
+    const { container } = render(<App />);
+    const form = container.querySelector('form.contact__form') as HTMLFormElement;
+    form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
+      fireEvent.change(el, { target: { value: el.name === 'email' ? 'a@example.com' : 'x' } });
+    });
+    fireEvent.submit(form);
+    fireEvent.submit(form);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

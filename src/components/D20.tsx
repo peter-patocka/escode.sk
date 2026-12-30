@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { FC, Ref, useEffect, useImperativeHandle, useRef } from 'react';
 import { prefersReducedMotion } from '../lib/motion';
 
 /** A flat-shaded icosahedron (d20) on Canvas 2D. Call roll() to spin it. */
@@ -55,11 +55,13 @@ const LIGHT = (() => {
   return l.map((x) => x / n);
 })();
 
-export const D20 = forwardRef<D20Handle, { onSettle?: () => void }>(({ onSettle }, ref) => {
+export const D20: FC<{ ref?: Ref<D20Handle>; onSettle?: () => void }> = ({ ref, onSettle }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const api = useRef<{ roll: () => void }>({ roll: () => {} });
   const settleRef = useRef(onSettle);
-  settleRef.current = onSettle;
+  useEffect(() => {
+    settleRef.current = onSettle;
+  }, [onSettle]);
 
   useImperativeHandle(ref, () => ({ roll: () => api.current.roll() }), []);
 
@@ -211,5 +213,4 @@ export const D20 = forwardRef<D20Handle, { onSettle?: () => void }>(({ onSettle 
   }, []);
 
   return <canvas ref={canvasRef} className="d20" aria-hidden="true" />;
-});
-D20.displayName = 'D20';
+};

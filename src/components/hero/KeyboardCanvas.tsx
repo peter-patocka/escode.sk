@@ -81,13 +81,15 @@ const TAPER = 0.09; // top face inset per side
 const RADIUS = 0.13;
 
 interface Props {
-  onCaption?: (caption: string, keyId: string) => void;
+  onCaption?: (caption: string) => void;
 }
 
 export const KeyboardCanvas: FC<Props> = ({ onCaption }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const captionRef = useRef(onCaption);
-  captionRef.current = onCaption;
+  useEffect(() => {
+    captionRef.current = onCaption;
+  }, [onCaption]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -423,8 +425,7 @@ export const KeyboardCanvas: FC<Props> = ({ onCaption }) => {
       led = 1;
       if (k.id === 'esc') ripples.push({ t: performance.now() });
       if (ripples.length > 4) ripples.shift();
-      if (k.caption) captionRef.current?.(k.caption, k.id);
-      else captionRef.current?.(k.label, k.id);
+      captionRef.current?.(k.caption ?? k.label);
       if (user) lastUser = performance.now();
       kick();
     };

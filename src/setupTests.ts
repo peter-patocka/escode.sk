@@ -1,6 +1,10 @@
 // jest-dom adds custom jest matchers for asserting on DOM nodes.
 // learn more: https://github.com/testing-library/jest-dom
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { afterEach } from 'vitest';
+
+afterEach(cleanup);
 
 // jsdom lacks these browser APIs used by the motion layer.
 class ObserverStub {

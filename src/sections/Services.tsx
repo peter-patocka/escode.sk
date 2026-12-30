@@ -42,7 +42,9 @@ export const Services: FC = () => {
             {services.map((sv, i) => (
               <button
                 key={sv.id}
-                ref={(el) => (tabs.current[i] = el)}
+                ref={(el) => {
+                  tabs.current[i] = el;
+                }}
                 role="tab"
                 id={`svc-tab-${sv.id}`}
                 aria-selected={i === active}

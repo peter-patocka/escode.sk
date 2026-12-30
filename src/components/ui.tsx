@@ -40,27 +40,12 @@ export const SplitText: FC<{
   );
 };
 
-type Variant = 'accent' | 'ink' | 'paper';
-
 /** A link that looks and travels like a keycap. */
-export const KeyLink: FC<{
-  href: string;
-  children: ReactNode;
-  variant?: Variant;
-  keyGlyph?: string;
-  size?: 'md' | 'lg';
-  className?: string;
-  srSuffix?: string;
-}> = ({ href, children, variant = 'accent', keyGlyph = '↵', size = 'md', className = '', srSuffix }) => (
-  <a
-    href={href}
-    className={`kc btn ${size === 'lg' ? 'btn--lg' : ''} ${variant === 'paper' ? '' : `kc--${variant}`} ${className}`}
-    {...magnetic(0.18)}
-  >
+export const KeyLink: FC<{ href: string; children: ReactNode; size?: 'md' | 'lg' }> = ({ href, children, size = 'md' }) => (
+  <a href={href} className={`kc btn ${size === 'lg' ? 'btn--lg' : ''} kc--accent`} {...magnetic(0.18)}>
     <span>{children}</span>
-    {srSuffix && <span className="sr-only">{srSuffix}</span>}
     <span className="btn__key" aria-hidden="true">
-      {keyGlyph}
+      ↵
     </span>
   </a>
 );

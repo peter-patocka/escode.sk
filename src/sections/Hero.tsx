@@ -1,4 +1,4 @@
-import { FC, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { FC, lazy, Suspense, useEffect, useState } from 'react';
 import { company, whyUs } from '../content';
 import { Eyebrow, KeyLink, SplitText } from '../components/ui';
 import { canHover, isTypingTarget, prefersReducedMotion } from '../lib/motion';
@@ -31,11 +31,8 @@ function useTyped(text: string): string {
 export const Hero: FC = () => {
   const [caption, setCaption] = useState('Press a key.');
   const [pressed, setPressed] = useState<string | null>(null);
-  const [fine, setFine] = useState(false);
+  const [fine] = useState(canHover);
   const typed = useTyped(caption);
-  const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => setFine(canHover()), []);
 
   // Mirror the visitor's E / S / C presses on the hint keycaps.
   useEffect(() => {
@@ -53,8 +50,6 @@ export const Hero: FC = () => {
     };
   }, []);
 
-  const onCaption = useCallback((c: string) => setCaption(c), []);
-
   // cursor light
   const onMove = (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType !== 'mouse') return;
@@ -64,7 +59,7 @@ export const Hero: FC = () => {
   };
 
   return (
-    <section className="hero" id="top" ref={heroRef} onPointerMove={onMove} aria-labelledby="hero-title">
+    <section className="hero" id="top" onPointerMove={onMove} aria-labelledby="hero-title">
       <div className="hero__bg" aria-hidden="true">
         <div className="hero__grid dot-grid" />
         <div className="hero__glow hero__glow--a" />
@@ -100,7 +95,7 @@ export const Hero: FC = () => {
         <div className="hero__kb" data-reveal="scale" style={{ '--d': 300 } as React.CSSProperties}>
           <div className="hero__kb-stage">
             <Suspense fallback={<div className="hero-kb__canvas hero-kb__placeholder" />}>
-              <KeyboardCanvas onCaption={onCaption} />
+              <KeyboardCanvas onCaption={setCaption} />
             </Suspense>
           </div>
           <div className="hero__caption" aria-hidden="true">
